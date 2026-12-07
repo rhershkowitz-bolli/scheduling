@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SGL Benefits Finder</title>
+<meta name="claude:search" content="A short quiz for BOLLI Study Group Leaders that shows which leader benefits apply to them for Spring 2027. The leader answers three questions about how they teach and what they want to take, then sees their lottery exemptions, membership discount and price, and how to use them. Styled in Brandeis navy and gold like a printed program card.">
+<style>
+/* VOICE: warm, plain, member-facing; older readers, big type
+   IDEA: a printed program card that fills itself in as you answer
+   PICTURE: the result card, with large exemption tickets
+   COLOUR and TYPE: Brandeis navy #003478, gold #f2a900, white; Georgia headings, Source Sans body
+   LAYOUT: one calm column, question cards then the result card */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fa,#0c1527);--card:light-dark(#fff,#13203a);--ink:light-dark(#14213d,#eef2f8);--soft:light-dark(#4a5670,#b4c0d6);--navy:light-dark(#003478,#7fa6e6);--gold:#f2a900;--line:light-dark(#d9dfea,#2a3b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+</head>
+<body>
+
+<style>
+header{background:#eaf0fb;color:#14213d;padding:clamp(28px,5vw,52px) 0 clamp(24px,4vw,40px);border-bottom:6px solid var(--gold)}
+header h1{font-size:clamp(32px,5vw,46px);color:#003478}
+header p{margin:12px 0 0;max-width:60ch;color:#14213d}
+.dates{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px;font-weight:600}
+.dates span{white-space:nowrap}.dates b{color:#003478}
+</style>
+<header><div class="wrap">
+  <h1>Your Spring 2027 leader benefits</h1>
+  <p>Answer three quick questions to see exactly what you receive this term and how to use it.</p>
+  <div class="dates"><span><b>Jan 12, 2027</b> Apply to lock in your exemptions</span></div>
+</div></header>
+
+<style>
+main{padding:28px 0 48px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,3vw,28px);margin-bottom:18px}
+.q h2{font-size:24px;margin-bottom:4px}.q .n{color:var(--navy);font-weight:700;font-size:15px;margin-bottom:6px}
+.q p.hint{margin:0 0 12px;color:var(--soft);font-size:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:2px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px;background:transparent;color:inherit;font:inherit;text-align:left;width:100%}
+.opt:hover{border-color:var(--navy)}
+.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt[aria-pressed=true]{border-color:var(--navy);background:light-dark(#eaf0fb,#1b2d50)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);margin-top:3px;display:grid;place-items:center}
+.opt[aria-pressed=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.opt small{display:block;color:var(--soft);font-size:15px}
+.q.off{opacity:.45;pointer-events:none}
+</style>
+<main class="wrap">
+  <section class="q" id="q1">
+    <div class="n">Question 1 of 3</div>
+    <h2>What are you leading this term?</h2>
+    <p class="hint">Pick the study group you are leading in Spring 2027.</p>
+    <div class="opts" data-q="role"></div>
+  </section>
+  <section class="q off" id="q2">
+    <div class="n">Question 2 of 3</div>
+    <h2>Do you want to take study groups yourself?</h2>
+    <p class="hint">Courses need a Comprehensive membership. Lectures, events and SIGs do not.</p>
+    <div class="opts" data-q="take"></div>
+  </section>
+  <section class="q off" id="q3">
+    <div class="n">Question 3 of 3</div>
+    <h2>Which membership do you want?</h2>
+    <p class="hint">Seasonal covers Spring/Summer. Annual covers a full year. If you already paid for an annual membership in the Fall, you will not be charged again.</p>
+    <div class="opts" data-q="annual"></div>
+  </section>
+
+<style>
+#result{display:none;background:var(--card);border:2px solid var(--navy);border-radius:16px;overflow:hidden;margin-top:28px}
+#result.on{display:block;animation:rise .35s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rhead{background:#eaf0fb;color:#14213d;padding:22px clamp(16px,3vw,28px);border-bottom:4px solid var(--gold)}
+.rhead h2{font-size:clamp(26px,4vw,34px);color:#003478}
+.rhead p{margin:6px 0 0;color:#14213d}
+.tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;padding:22px clamp(16px,3vw,28px) 6px}
+.tik{border:2px dashed var(--gold);border-radius:12px;padding:16px;background:light-dark(#fffaf0,#241e0e)}
+.tik .big{font-family:Georgia,serif;font-size:clamp(34px,6vw,48px);line-height:1;color:var(--navy)}
+.tik .lab{font-weight:600;margin-top:6px}
+.tik small{display:block;color:var(--soft);font-size:15px}
+.body{padding:14px clamp(16px,3vw,28px) 26px}
+.body h3{font-size:21px;margin:20px 0 8px;color:var(--navy)}
+.body ul,.body ol{margin:0;padding-left:1.3em}.body li{margin:6px 0}
+.note{border-left:4px solid var(--gold);padding:10px 14px;background:light-dark(#fffaf0,#241e0e);border-radius:0 8px 8px 0;margin-top:16px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;font:600 17px/1 inherit;font-family:inherit;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:light-dark(#fff,#0c1527);text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:transparent;color:var(--navy)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{color:var(--soft);font-size:15px;padding-top:24px}
+</style>
+  <section id="result" aria-live="polite"></section>
+  <footer>Questions about your discount or exemption status? Email Robin at bolli@brandeis.edu. Full details: <a href="https://www.brandeis.edu/bolli/teach/benefits.html">BOLLI leader benefits page</a>.</footer>
+</main>
+
+<script>
+{
+const Q={
+  role:[
+    ["solo10","A 10-week course, on my own",""],
+    ["co10","A 10-week course, with a co-leader",""],
+    ["five","A 5-week course","Solo or co-led"]
+  ],
+  take:[
+    ["yes","Yes, I want to take courses","Comprehensive membership with lottery exemptions"],
+    ["lect","No, just lectures and activities","Lecture & Activities membership"],
+    ["sig","No, just Special Interest Groups","SIG membership"]
+  ],
+  annual:[
+    ["season","Seasonal","Spring/Summer 2027"],
+    ["year","Annual","A full year of membership"],
+    ["paid","I already paid for an annual membership in the Fall","No new charge"]
+  ]
+};
+const A={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=["role","take","annual"];
+
+function render(){
+  for(const k of order){
+    const box=document.querySelector(`[data-q="${k}"]`);
+    box.innerHTML=Q[k].map(([v,t,s])=>`<button type="button" class="opt" data-k="${k}" data-v="${v}" aria-pressed="${A[k]===v}"><span class="dot"></span><span>${esc(t)}${s?`<small>${esc(s)}</small>`:""}</span></button>`).join("");
+  }
+  document.getElementById("q2").classList.toggle("off",!A.role);
+  // annual question only matters when taking courses
+  const needAnnual=A.take==="yes"||A.take==="lect";
+  const q3=document.getElementById("q3");
+  q3.style.display=A.take&&!needAnnual?"none":"";
+  q3.classList.toggle("off",!A.take);
+  document.querySelectorAll("#q3 .n,#q2 .n").forEach(n=>{});
+  document.querySelector("#q2 .n").textContent=`Question 2 of ${A.take&&!needAnnual?2:3}`;
+  const done=A.role&&A.take&&(!needAnnual||A.annual);
+  const r=document.getElementById("result");
+  if(done){r.innerHTML=result();r.classList.add("on");bindResult()}else{r.classList.remove("on");r.innerHTML=""}
+}
+
+function result(){
+  const ex=A.role==="five"?1:2;
+  const disc=A.role==="solo10"?"50%":"25%";
+  const price=A.annual==="year"?(A.role==="solo10"?"$590":"$695"):(A.role==="solo10"?"$200":"$305");
+  const kind=A.annual==="year"?"Annual":"Seasonal";
+  const paid=A.annual==="paid";
+  const roleTxt={solo10:"leading a 10-week course solo",co10:"co-leading a 10-week course",five:"leading a 5-week course"}[A.role];
+  let tix="",body="";
+  const defer=`<h3>Not using it this term?</h3><p>You can carry your benefits to the next term with study groups (Fall 2027), but no further. Exemptions are nontransferable.</p>`;
+  if(A.take==="yes"){
+    tix=`<div class="tik"><div class="big">${ex}</div><div class="lab">lottery exemption${ex>1?"s":""}</div><small>1 exemption = one 10-week course or two 5-week courses</small></div>
+      <div class="tik"><div class="big">${paid?"$0":price}</div><div class="lab">${paid?"no new membership charge":kind+" Comprehensive"}</div><small>${paid?"Your Fall annual membership covers Spring":A.annual==="year"?"Special SGL annual price":disc+" leader discount applied"}</small></div>`;
+    const how=ex===1
+      ?`<li>List <b>one 10-week course</b> or <b>two 5-week courses</b> as your top choices. Those are guaranteed.</li>`
+      :`<li>List <b>two 10-week equivalents</b> first: two 10-week courses, one 10-week and two 5-week courses, or four 5-week courses. Those are guaranteed.</li>`;
+    body=`<h3>How to use your exemption${ex>1?"s":""}</h3><ol>
+      <li>Fill out the Spring 2027 registration form as you would for membership, by <b>January 12</b>.</li>${how}
+      <li>List at least six choices in total. Anything after your exempt courses goes through the lottery.</li>
+      <li>After the lottery, you can add open courses. Not looking for a full course load? Say so in the notes on the course choice screen.</li></ol>
+      ${paid?`<div class="note">You still need to apply by January 12 to enter your course choices. You will not be charged for membership again.</div>`
+      :`<h3>Paying</h3><ul><li>Your discount applies whenever you register, early or late.</li><li>Total looks wrong at checkout? Email Robin before you submit so it can be fixed.</li><li>Using a deferred benefit from Fall 2026? Submit without paying and we will email you a payment link with your adjusted balance. Your exemptions are still locked in if your application is in by January 12.</li></ul>`}${defer}`;
+  }else if(A.take==="lect"){
+    const lp=paid?"$0":A.annual==="year"?"$335":"$70";
+    const ls=paid?"Your Fall annual membership covers Spring":A.annual==="year"?"Annual Lecture & Activities":"75% leader discount, Spring/Summer term";
+    tix=`<div class="tik"><div class="big">${lp}</div><div class="lab">Lecture & Activities</div><small>${ls}</small></div>`;
+    body=`<h3>What this covers</h3><p>Lectures, activities and events${A.annual==="year"?" for a full year":" for the spring and summer"}, without study groups. ${paid?"You will not be charged again this term.":"Your discount applies whenever you register."}</p>
+      <div class="note">Change your mind about courses? Choose Comprehensive instead to get your ${ex} lottery exemption${ex>1?"s":""}. Apply by January 12 to use them.</div>${defer}`;
+  }else{
+    tix=`<div class="tik"><div class="big">Free</div><div class="lab">SIG membership</div><small>For the term you teach</small></div>`;
+    body=`<h3>What this covers</h3><p>Join any of BOLLI's Special Interest Groups this term at no cost.</p>
+      <div class="note">Want courses too? Choose Comprehensive to get your ${ex} lottery exemption${ex>1?"s":""} and ${disc} off. Apply by January 12 to use them.</div>${defer}`;
+  }
+  return `<div class="rhead"><h2>Here is what you get</h2><p>Because you are ${roleTxt}.</p></div>
+    <div class="tix">${tix}</div>
+    <div class="body">${body}<div class="acts"><a class="btn" href="https://www.brandeis.edu/bolli/spring-2027/index.html">Go to Spring 2027 registration</a><button type="button" class="btn alt" id="again">Start over</button></div></div>`;
+}
+
+function bindResult(){
+  document.getElementById("again").addEventListener("click",()=>{for(const k in A)delete A[k];render();document.getElementById("q1").scrollIntoView({behavior:"smooth"})});
+}
+
+document.querySelector("main").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  A[b.dataset.k]=b.dataset.v;
+  if(b.dataset.k==="take"&&b.dataset.v!=="yes")delete A.annual;
+  render();
+  const next={role:"q2",take:A.take==="yes"?"q3":"result",annual:"result"}[b.dataset.k];
+  requestAnimationFrame(()=>document.getElementById(next)?.scrollIntoView({behavior:"smooth",block:"start"}));
+});
+render();
+}
+</script>
+</body>
+</html>
