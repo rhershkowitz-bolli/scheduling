@@ -54,7 +54,7 @@ main{padding:28px 0 48px}
   <section class="q" id="q1">
     <div class="n">Question 1 of 3</div>
     <h2>What are you leading this term?</h2>
-    <p class="hint">Pick the study group you are leading in Spring 2027.</p>
+    <p class="hint">Pick what you are leading in Spring 2027.</p>
     <div class="opts" data-q="role"></div>
   </section>
   <section class="q off" id="q2">
@@ -102,7 +102,8 @@ const Q={
   role:[
     ["solo10","A 10-week course, on my own",""],
     ["co10","A 10-week course, with a co-leader",""],
-    ["five","A 5-week course","Solo or co-led"]
+    ["five","A 5-week course","Solo or co-led"],
+    ["chair","Chairing a committee",""]
   ],
   take:[
     ["yes","Yes, I want to take courses","Comprehensive membership with lottery exemptions"],
@@ -138,12 +139,13 @@ function render(){
 }
 
 function result(){
+  const solo=A.role==="solo10"||A.role==="chair";
   const ex=A.role==="five"?1:2;
-  const disc=A.role==="solo10"?"50%":"25%";
-  const price=A.annual==="year"?(A.role==="solo10"?"$590":"$695"):(A.role==="solo10"?"$200":"$305");
+  const disc=solo?"50%":"25%";
+  const price=A.annual==="year"?(solo?"$590":"$695"):(solo?"$200":"$305");
   const kind=A.annual==="year"?"Annual":"Seasonal";
   const paid=A.annual==="paid";
-  const roleTxt={solo10:"leading a 10-week course solo",co10:"co-leading a 10-week course",five:"leading a 5-week course"}[A.role];
+  const roleTxt={solo10:"leading a 10-week course solo",co10:"co-leading a 10-week course",five:"leading a 5-week course",chair:"chairing a committee"}[A.role];
   let tix="",body="";
   const defer=`<h3>Not using it this term?</h3><p>You can carry your benefits to the next term with study groups (Fall 2027), but no further. Exemptions are nontransferable.</p>`;
   if(A.take==="yes"){
